@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BCA Department · DRBCCC Hindu College</title>
+<meta name="claude:search" content="Department website for B.C.A. (2024–2026 batch) at DRBCCC Hindu College, Pattabiram. Student and staff login, semester-wise syllabus, question papers, time table, events calendar, student projects, placement cell and a link to the attendance app. Looks like a college department portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5fc;--card:#fff;--tx:#1c1530;--mut:#6b6482;--ac:#5b4fe0;--ac2:#e0409b;--bd:#e4e0f2;--ok:#17883f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b24;--card:#181436;--tx:#f2eeff;--mut:#a9a3c9;--bd:#2c2759;--ac:#8c7dff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0b24;--card:#181436;--tx:#f2eeff;--mut:#a9a3c9;--bd:#2c2759;--ac:#8c7dff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+.bar{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:1.05rem}.brand small{display:block;font-weight:500;color:var(--mut);font-size:.75rem}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--tx);text-decoration:none;padding:6px 11px;border-radius:99px;font-size:.88rem;font-weight:600}
+nav a.on,nav a:hover{background:var(--ac);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.7rem;margin:.2em 0}h2{margin:1.2em 0 .5em;font-size:1.25rem}
+.hero{background:linear-gradient(120deg,#5b4fe0,#e0409b);color:#fff;border-radius:20px;padding:30px 24px}
+.hero p{max-width:640px;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.card h3{margin:0 0 4px;font-size:1.02rem}.mut{color:var(--mut);font-size:.9rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--ac);color:#fff;margin-right:6px}
+input,select,button,.btn{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+button,.btn{background:var(--ac);color:#fff;border:0;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.form{max-width:380px;display:grid;gap:10px}.err{color:#c0295a;min-height:1.2em;font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs button{padding:6px 14px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mut);font-size:.78rem;text-transform:uppercase}
+td.lunch{text-align:center;color:var(--mut);background:var(--bg)}
+.date{min-width:56px;text-align:center;border-radius:12px;background:var(--bg);padding:6px;font-weight:800}.date small{display:block;font-weight:600;color:var(--mut)}
+.ev{display:flex;gap:12px;align-items:flex-start}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand">🎓 Department of Computer Applications<small>B.C.A. · 2024–2026 · D.R.B.C.C.C. Hindu College, Pattabiram</small></div>
+ <nav id="nav"></nav>
+ <div id="who" class="mut"></div>
+</div></header>
+<main id="app"></main>
+<footer>© Department of Computer Applications · DRBCCC Hindu College (Autonomous), Pattabiram, Chennai 600072</footer>
+
+<script>
+/* ============ EDIT YOUR DATA HERE ============ */
+const STAFF_PASSWORD="STAFF2026";
+const QBANK_URL=""; // paste your published Question Studio link here
+const ATTENDANCE_URL=""; // paste your published attendance page link here
+const EVENTS=[ // date: YYYY-MM-DD
+ {date:"2026-12-25",title:"Christmas Holiday",type:"Holiday",note:"College closed."},
+ {date:"2027-01-14",title:"Pongal Celebration",type:"Special Day",note:"Cultural programmes and rangoli competition."},
+ {date:"2027-01-26",title:"Republic Day",type:"Special Day",note:"Flag hoisting at 8:30 AM."}
+];
+const PROJECTS=[ // add student projects here
+ {title:"BCA Attendance System",team:"Final-year BCA",tech:"HTML, CSS, JavaScript",desc:"Hour-wise attendance with live photo verification and PDF/Excel reports.",url:""}
+];
+const PLACEMENTS=[ // placed students
+ {name:"Sample Student",company:"Company Name",role:"Software Trainee",pkg:"3.5 LPA",year:2026}
+];
+const DRIVES=[{company:"Upcoming drive",date:"To be announced",note:"Eligibility: BCA 2026 batch."}];
+const PAPERS=[ // {sem,code,name,year,url}
+ // {sem:5,code:"320C5A",name:"Operating System",year:"Nov 2025",url:"https://..."}
+];
+const TIMES=["11:00–11:55","12:00–12:55","1:00–1:55","LUNCH","2:40–3:35","3:40–4:30"];
+const TT={ // sample Semester V time table – edit freely
+ Mon:["Operating System","RDBMS","Web Technology","","Software Engineering","Data Science"],
+ Tue:["RDBMS","Web Technology","Software Engineering","","Web Tech Practical","Web Tech Practical"],
+ Wed:["Data Science","Operating System","RDBMS","","Software Engineering","Library"],
+ Thu:["Web Technology","Data Science","Operating System","","Naan Mudhalvan","Naan Mudhalvan"],
+ Fri:["Software Engineering","RDBMS","Data Science","","Web Technology","Operating System"],
+ Sat:["Web Tech Practical","Web Tech Practical","Mentoring","","Sports","Club Activity"]
+};
+/* Syllabus: [code,name,credits,hours,IA/EA] from your preamble sheet */
+const SYL={
+1:[["100L1A","Tamil I / Hindi I / Telugu I / French I",3,6,"25/75"],["100L1Z","English I",3,6,"25/75"],["120C1A","Python Programming",5,5,"25/75"],["120C11","Python Programming Practical",5,5,"40/60"],["120E1A","Mathematics I",3,4,"25/75"],["120S1A","Office Automation",2,2,"25/75"],["100L1L","Basic Tamil I",2,2,"25/75"],["120B1A","Fundamentals of Computers",2,2,"25/75"]],
+2:[["100L2A","Tamil II / Hindi II / Telugu II / French II",3,6,"25/75"],["100L2Z","English II",3,6,"25/75"],["120C2A","OOP using C++",5,5,"25/75"],["120C21","OOP using C++ Practical",5,5,"40/60"],["120E2A","Mathematics II",3,4,"25/75"],["120S21","Office Automation Practical",2,2,"40/60"],["NMU40","Language Proficiency for Employability",2,2,"25/75"],["120S2B","Quantitative Aptitude",2,2,"25/75"]],
+3:[["200L3A","Tamil III / Hindi III / Telugu III / French III",3,6,"25/75"],["200L3Z","English III",3,6,"25/75"],["220C3A","Data Structures",5,5,"25/75"],["220C31","Data Structures Practical",5,5,"40/60"],["220E3C","Cost and Management Accounting I",3,4,"25/75"],["220S31","Web Page Design Practical",1,1,"40/60"],["NMU59","Naan Mudhalvan (Fundamentals of Web Development)",2,"-","25/75"]],
+4:[["200L4A","Tamil IV / Hindi IV / Telugu IV / French IV",3,6,"25/75"],["200L4Z","English IV",3,6,"25/75"],["220C4A","Java Programming",5,5,"25/75"],["220C41","Java Programming Practical",5,5,"40/60"],["220E4C","Cost and Management Accounting II",3,3,"25/75"],["NMU63","Naan Mudhalvan Course",2,2,"25/75"],["200V4B","Environmental Science",2,1,"25/75"],["200V4Q","Value Education",2,2,"25/75"]],
+5:[["320C5A","Operating System",4,5,"25/75"],["320C5B","Relational Database Management System",4,5,"25/75"],["320C5C","Web Technology",4,5,"25/75"],["320C51","Web Technology Practical",4,5,"40/60"],["320E5B","Software Engineering",3,4,"25/75"],["320E5F","Introduction to Data Science",3,4,"25/75"],["—","Naan Mudhalvan Course",2,2,"25/75"],["300V5Q","Summer Internship","-","-","-"]],
+6:[["320C6A","R-Programming",4,6,"25/75"],["320C61","R-Programming Practical",4,6,"40/60"],["320C6B","Advanced Networking",4,6,"25/75"],["320E6A/B/C","Elective VII: Mobile Ad-hoc Network / Data Mining and Warehousing / Grid Computing",3,5,"25/75"],["320E6D/E/F","Elective VIII: IoT / Robotics / Network Security",3,5,"25/75"],["320S61","Mini Project",2,2,"—"],["—","Naan Mudhalvan Course / Extension Activity",2,2,"25/75"]]
+};
+/* =============================================== */
+const $=s=>document.querySelector(s);
+let user=null;
+try{user=JSON.parse(sessionStorage.getItem("bca_user")||"null")}catch(e){}
+function checkStudent(id){
+ const m=/^(24|25)BCA(\d{1,2})$/.exec(id);if(!m)return null;
+ const n=+m[2],max=m[1]==="24"?53:55;
+ return n>=1&&n<=max?{id,role:"student",year:m[1]==="24"?"Third Year":"Second Year"}:null;
+}
+const PAGES=[["home","Home"],["syllabus","Syllabus"],["papers","Question Papers"],["qbank","Question Bank"],["timetable","Time Table"],["events","Events"],["projects","Projects"],["placement","Placement Cell"],["attendance","Attendance"],["login","Login"]];
+const LOCKED=["syllabus","papers","qbank","timetable","attendance"];
+function nav(p){
+ $("#nav").innerHTML=PAGES.filter(x=>!(user&&x[0]==="login")).map(x=>`<a href="#${x[0]}" class="${x[0]===p?"on":""}">${x[1]}</a>`).join("")+(user?`<a href="#home" id="out">Logout</a>`:"");
+ $("#who").textContent=user?(user.role==="staff"?"Staff":user.id+" · "+user.year):"";
+ const o=$("#out");if(o)o.onclick=()=>{user=null;try{sessionStorage.removeItem("bca_user")}catch(e){}route()};
+}
+const V={
+home(){
+ const up=EVENTS.filter(e=>e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ return `<div class="hero"><h1>Bachelor of Computer Applications</h1><p>Welcome to the BCA department, batch 2024–2026. Students can log in to see their syllabus, question papers and time table; check events, projects and the placement cell.</p><a class="btn" style="background:#fff;color:#5b4fe0" href="#${user?"syllabus":"login"}">${user?"Open syllabus":"Student / Staff login"}</a></div>
+ <h2>Quick links</h2><div class="grid">${[["syllabus","📚","Syllabus","Semester I–VI subjects"],["papers","📝","Question papers","Previous years"],["qbank","🧠","Question bank","Unit-wise 2, 5 and 10 mark questions"],["timetable","🗓️","Time table","Weekly schedule"],["attendance","✅","Attendance","Hour-wise marking"],["projects","💡","Projects","Student work"],["placement","💼","Placement cell","Drives and placed students"]].map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="#${x[0]}"><div style="font-size:1.6rem">${x[1]}</div><h3>${x[2]}</h3><div class="mut">${x[3]}</div></a>`).join("")}</div>
+ <h2>Upcoming events</h2>${up.length?evList(up):'<p class="mut">No upcoming events.</p>'}`;
+},
+login(){
+ return `<h1>Login</h1><div class="grid"><div class="card"><h3>Student login</h3><div class="form"><input id="sid" placeholder="ID e.g. 24BCA1 or 25BCA10" autocapitalize="characters"><button id="sgo">Login</button><div class="err" id="serr"></div></div><p class="mut">24BCA1–24BCA53 = Third Year<br>25BCA1–25BCA55 = Second Year</p></div>
+ <div class="card"><h3>Staff login</h3><div class="form"><input id="spw" type="password" placeholder="Staff password"><button id="tgo">Login</button><div class="err" id="terr"></div></div></div></div>`;
+},
+syllabus(){
+ return `<h1>Syllabus</h1><p class="mut">University of Madras · B.C.A. · effective 2023–24 · subject codes from the department preamble.</p><div class="tabs" id="st">${[1,2,3,4,5,6].map(s=>`<button class="${s==5?"":"g"}" data-s="${s}">Semester ${s}</button>`).join("")}</div><div class="card tbl" id="sy"></div>`;
+},
+papers(){
+ return `<h1>Question papers</h1>${PAPERS.length?`<div class="card tbl"><table><thead><tr><th>Sem</th><th>Code</th><th>Subject</th><th>Exam</th><th></th></tr></thead><tbody>${PAPERS.map(p=>`<tr><td>${p.sem}</td><td>${p.code}</td><td>${p.name}</td><td>${p.year}</td><td><a href="${p.url}" target="_blank" rel="noopener">Open</a></td></tr>`).join("")}</tbody></table></div>`:`<div class="card"><p>No question papers have been uploaded yet.</p><p class="mut">Staff: add entries to the PAPERS list in the data block at the top of the file (semester, code, name, exam, link).</p></div>`}`;
+},
+timetable(){
+ return `<h1>Time table</h1><p class="mut">Semester V (sample — edit the TT block in the file).</p><div class="card tbl"><table><thead><tr><th>Day</th>${TIMES.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${Object.entries(TT).map(([d,r])=>`<tr><td><b>${d}</b></td>${r.map((c,i)=>i===3?`<td class="lunch">Lunch</td>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+},
+events(){
+ const l=[...EVENTS].sort((a,b)=>a.date.localeCompare(b.date));
+ return `<h1>Events and special days</h1>${evList(l)}`;
+},
+projects(){
+ return `<h1>Student projects</h1><div class="grid">${PROJECTS.map(p=>`<div class="card"><h3>${p.title}</h3><div class="mut">${p.team}</div><p>${p.desc}</p><span class="tag">${p.tech}</span>${p.url?`<p><a href="${p.url}" target="_blank" rel="noopener">View project</a></p>`:""}</div>`).join("")}</div>`;
+},
+placement(){
+ return `<h1>Placement cell</h1><h2>Upcoming drives</h2><div class="grid">${DRIVES.map(d=>`<div class="card"><h3>${d.company}</h3><div class="mut">${d.date}</div><p>${d.note}</p></div>`).join("")}</div><h2>Placed students</h2><div class="card tbl"><table><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Package</th><th>Year</th></tr></thead><tbody>${PLACEMENTS.map(p=>`<tr><td>${p.name}</td><td>${p.company}</td><td>${p.role}</td><td>${p.pkg}</td><td>${p.year}</td></tr>`).join("")}</tbody></table></div>`;
+},
+qbank(){
+ return `<h1>Question Bank</h1><div class="card"><p>BCA Question Studio: unit-wise 2, 5 and 10 mark questions for every semester, a paper setter for semester and model tests, and printable question books.</p>${QBANK_URL?`<a class="btn" href="${QBANK_URL}" target="_blank" rel="noopener">Open Question Studio</a><p class="mut">Student login there: your ID (e.g. 24BCA1) as both ID and password. Staff: BCA2026 / 2026.</p>`:`<p class="mut">Link not set yet. Publish your Question Studio file, then paste its link into QBANK_URL at the top of this file.</p>`}</div>`;
+},
+attendance(){
+ return `<h1>Attendance</h1><div class="card"><p>Hour-wise attendance with live photo verification for students and staff.</p>${ATTENDANCE_URL?`<a class="btn" href="${ATTENDANCE_URL}" target="_blank" rel="noopener">Open attendance app</a>`:`<p class="mut">Attendance link not set yet. Publish your attendance HTML file, then paste its link into ATTENDANCE_URL at the top of this file.</p>`}</div>`;
+}
+};
+function evList(l){
+ const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ return `<div class="grid" style="grid-template-columns:1fr">${l.map(e=>{const d=new Date(e.date+"T00:00");return `<div class="card ev"><div class="date">${d.getDate()}<small>${M[d.getMonth()]} ${d.getFullYear()}</small></div><div><h3>${e.title} <span class="tag">${e.type}</span></h3><div class="mut">${e.note}</div></div></div>`}).join("")}</div>`;
+}
+function route(){
+ let p=location.hash.slice(1)||"home";if(!V[p])p="home";
+ if(LOCKED.includes(p)&&!user)p="login";
+ nav(p);$("#app").innerHTML=V[p]();window.scrollTo(0,0);
+ if(p==="login"){
+  $("#sgo").onclick=()=>{const u=checkStudent($("#sid").value.trim().toUpperCase().replace(/\s/g,""));if(!u){$("#serr").textContent="ID not found. Use 24BCA1–24BCA53 or 25BCA1–25BCA55.";return}done(u)};
+  $("#tgo").onclick=()=>{if($("#spw").value!==STAFF_PASSWORD){$("#terr").textContent="Wrong password.";return}done({id:"STAFF",role:"staff",year:""})};
+ }
+ if(p==="syllabus"){
+  const show=s=>{document.querySelectorAll("#st button").forEach(b=>b.className=+b.dataset.s===s?"":"g");
+   $("#sy").innerHTML=`<table><thead><tr><th>Code</th><th>Subject</th><th>Credits</th><th>Hours</th><th>IA/EA</th></tr></thead><tbody>${SYL[s].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`};
+  document.querySelectorAll("#st button").forEach(b=>b.onclick=()=>show(+b.dataset.s));show(5);
+ }
+}
+function done(u){user=u;try{sessionStorage.setItem("bca_user",JSON.stringify(u))}catch(e){}location.hash="#home";route()}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
